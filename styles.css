@@ -726,6 +726,10 @@ button {
   margin: 0;
 }
 
+.project-media > * + * {
+  margin-top: var(--space-3);
+}
+
 .media-frame {
   position: relative;
   width: 100%;
@@ -752,6 +756,10 @@ button {
 
 .media-frame--3x4 {
   aspect-ratio: 3 / 4;
+}
+
+.media-frame--wide {
+  aspect-ratio: 1024 / 420;
 }
 
 .media-frame--diagram {
