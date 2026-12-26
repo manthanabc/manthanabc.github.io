@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manthan Patil · Embedded firmware &amp; hardware</title>
+  <meta name="description" content="Manthan Patil is an embedded systems engineer in Pune building firmware, control electronics, and custom hardware prototypes. Selected work includes ESP32 gamepad firmware, QMK split keyboard software, CMF Buds UART reverse engineering, a resonant inverter PLL driver, motor drivers, and analog audio boards.">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta property="og:title" content="Manthan Patil · Embedded firmware &amp; hardware">
+  <meta property="og:description" content="Embedded firmware, control electronics, custom hardware prototypes, and protocol recovery built end to end.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="page header-inner">
+      <a class="wordmark" href="#top" aria-label="Manthan Patil, back to top">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        Manthan Patil
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="page hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">From the board<br>to the <em>firmware.</em></h1>
+          <p class="hero-lede">
+            I'm Manthan Patil, an embedded systems engineer in Pune. I design firmware, control electronics, and custom hardware prototypes, from first perfboard to tested build.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">
+              Start a project
+              <svg class="icon-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M7 11.5L3.5 8M7 11.5L10.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="link-arrow" href="#work">
+              See selected work
+              <svg class="icon-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2.5V11.5M7 11.5L3.5 8M7 11.5L10.5 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <ul class="hero-meta" aria-label="Quick facts">
+            <li class="status"><span class="status-dot" aria-hidden="true"></span>Open to freelance work</li>
+            <li>Pune, India</li>
+            <li>ESP32 · AVR · RP2040 · QMK</li>
+          </ul>
+        </div>
+
+        <aside class="scope" aria-label="Selected bench build">
+          <div class="scope-panel">
+            <div class="scope-head">
+              <span>RP2040 · PWM</span>
+              <span>DEAD-TIME 120 ns</span>
+            </div>
+            <svg class="scope-svg" viewBox="0 0 440 276" role="img" aria-labelledby="scope-title scope-desc">
+              <title id="scope-title">Complementary PWM waveforms with dead-time</title>
+              <desc id="scope-desc">Two complementary square waves, channel A and channel B, with short gaps where both outputs stay low. Readouts show a 120 nanosecond dead-time and a frequency range of 70 kilohertz to 1 megahertz.</desc>
+              <g class="scope-grid" aria-hidden="true">
+                <line x1="48" y1="60" x2="48" y2="240"/>
+                <line x1="141" y1="60" x2="141" y2="240"/>
+                <line x1="234" y1="60" x2="234" y2="240"/>
+                <line x1="327" y1="60" x2="327" y2="240"/>
+                <line x1="420" y1="60" x2="420" y2="240"/>
+                <line x1="48" y1="70" x2="420" y2="70"/>
+                <line x1="48" y1="110" x2="420" y2="110"/>
+                <line x1="48" y1="150" x2="420" y2="150"/>
+                <line x1="48" y1="190" x2="420" y2="190"/>
+                <line x1="48" y1="230" x2="420" y2="230"/>
+              </g>
+              <g class="scope-deadband" aria-hidden="true">
+                <rect x="108" y="78" width="8" height="144"/>
+                <rect x="172" y="78" width="8" height="144"/>
+                <rect x="236" y="78" width="8" height="144"/>
+                <rect x="300" y="78" width="8" height="144"/>
+                <rect x="364" y="78" width="8" height="144"/>
+              </g>
+              <text x="8" y="96" class="scope-label">CH A</text>
+              <text x="8" y="172" class="scope-label">CH B</text>
+              <path class="scope-trace" d="M52 132 V92 H108 V132 H180 V92 H236 V132 H308 V92 H364 V132 H420"/>
+              <path class="scope-trace scope-trace--b" d="M52 208 H116 V168 H172 V208 H244 V168 H300 V208 H372 V168 H420"/>
+              <rect class="scope-scan" x="0" y="68" width="2" height="168" aria-hidden="true"/>
+              <path class="scope-measure" d="M108 246 H116" aria-hidden="true"/>
+              <text x="122" y="251" class="scope-label scope-label--accent" aria-hidden="true">120 ns</text>
+            </svg>
+            <div class="scope-foot">
+              <span>70 kHz to 1 MHz</span>
+              <span>PHASE-CORRECT</span>
+            </div>
+          </div>
+          <p class="scope-caption">Bench build. Complementary PWM with nanosecond dead-time control for a power stage driver.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="page">
+        <div class="section-header">
+          <h2 class="section-title" id="work-title">Selected work</h2>
+          <p class="section-intro">Eight projects with real photos, live demos, protocol capture, and public source where it exists.</p>
+        </div>
+
+        <div class="work-list">
+
+          <article class="project project--feature project--zero" aria-labelledby="zero-title">
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <span class="project-tags">ESP32 · C++ · BLE HID</span>
+              </div>
+              <h3 id="zero-title">ZERO</h3>
+              <p class="project-desc">
+                Firmware that turns a custom controller into an Xbox Series X/S gamepad over Bluetooth LE. A browser calibrator records stick ranges and deadzones, settings persist to flash, and a small REST API exposes live tuning.
+              </p>
+              <dl class="specs">
+                <div class="spec">
+                  <dt>Hardware</dt>
+                  <dd>ESP32 dev board, 2 analog sticks, 16 buttons, rumble motors</dd>
+                </div>
+                <div class="spec">
+                  <dt>Firmware</dt>
+                  <dd>BLE Composite HID, calibration UI, REST API, NVS storage</dd>
+                </div>
+              </dl>
+              <a class="project-link" href="https://github.com/manthanabc/ZERO" target="_blank" rel="noopener noreferrer">
+                View repository
+                <svg class="icon-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+
+            <div class="project-media">
+              <div class="media-pair">
+                <figure>
+                  <div class="media-frame media-frame--3x2">
+                    <img src="assets/img/zero-hardware.webp" width="1200" height="845" alt="ESP32 development board mounted inside an opened black-and-yellow gamepad shell." loading="lazy" decoding="async">
+                  </div>
+                  <figcaption>ESP32 board fitted inside the controller shell.</figcaption>
+                </figure>
+                <figure>
+                  <div class="media-frame media-frame--3x2">
+                    <img src="assets/img/zero-ui.webp" width="1366" height="768" alt="ZERO Calibrator browser UI showing left and right stick axes, live values, and deadzone controls." loading="lazy" decoding="async">
+                  </div>
+                  <figcaption>Browser calibrator for stick ranges and deadzone.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="project project--feature project--qmk" aria-labelledby="qmk-title">
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="project-tags">QMK · C · Split HID</span>
+              </div>
+              <h3 id="qmk-title">QMK keyboard software</h3>
+              <p class="project-desc">
+                QMK-based software for a split mechanical keyboard. The firmware handles the keymap, split-half communication, OLED status display, and under-key lighting on a compact two-piece build.
+              </p>
+              <dl class="specs">
+                <div class="spec">
+                  <dt>Target</dt>
+                  <dd>Split mechanical keyboard running QMK Firmware</dd>
+                </div>
+                <div class="spec">
+                  <dt>Includes</dt>
+                  <dd>OLED status screen, under-key lighting, split-half link</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="project-media">
+              <figure class="demo-figure">
+                <div class="media-frame media-frame--3x4 media-frame--video">
+                  <video id="qmk-demo" data-demo-video muted loop playsinline preload="metadata" poster="assets/qmk-keyboard-poster.webp" aria-label="Short demo of a split mechanical keyboard running QMK firmware, showing key presses, OLED status display, and lighting.">
+                    <source src="assets/qmk-keyboard.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-toggle" type="button" data-video-toggle aria-controls="qmk-demo" aria-pressed="false">
+                    <svg class="icon-play" width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.6V10.4L9.5 6L1.5 1.6Z" fill="currentColor"/>
+                    </svg>
+                    <svg class="icon-pause" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+                      <rect x="1" y="1.5" width="3" height="9" fill="currentColor"/>
+                      <rect x="6" y="1.5" width="3" height="9" fill="currentColor"/>
+                    </svg>
+                    <span data-video-label>Play demo</span>
+                    <span class="sr-only"> of the QMK split keyboard</span>
+                  </button>
+                </div>
+                <figcaption>15 second demo. QMK firmware, OLED display, and split keyboard build.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="project project--feature project--cmf" aria-labelledby="cmf-title">
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">03</span>
+                <span class="project-tags">Reverse engineering · Raspberry Pi · sigrok</span>
+              </div>
+              <h3 id="cmf-title">CMF Buds reverse engineering</h3>
+              <p class="project-desc">
+                After the earbuds fell in water and the charging case stopped working, I captured the shared one-wire UART between case and buds with a Raspberry Pi and sigrok. The spoof case emulates the case status poll, reads battery and charging state, and sets connect or disconnect mode.
+              </p>
+              <dl class="specs">
+                <div class="spec">
+                  <dt>Capture</dt>
+                  <dd>Raspberry Pi and sigrok at 40 kHz over a 1-wire UART, 9600 baud 8N1</dd>
+                </div>
+                <div class="spec">
+                  <dt>Protocol</dt>
+                  <dd>Additive 8-bit checksum, ~171 ms status poll, ~9.8 ms bud reply</dd>
+                </div>
+                <div class="spec">
+                  <dt>Spoof case</dt>
+                  <dd>Python and pyserial, battery and charging readout, connect and disconnect mode</dd>
+                </div>
+              </dl>
+              <a class="project-link" href="https://share.gemini.google/qHfzY9tvpME0" target="_blank" rel="noopener noreferrer">
+                Protocol notes
+                <svg class="icon-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+
+            <div class="project-media">
+              <figure class="capture-figure">
+                <div class="capture-panel">
+                  <div class="capture-head">
+                    <span>RASPBERRY PI · SIGROK</span>
+                    <span>1-WIRE UART · 9600 8N1</span>
+                  </div>
+                  <svg class="capture-trace" viewBox="0 0 600 44" role="img" aria-label="One-wire UART capture showing a poll frame followed by a reply.">
+                    <path d="M0 8 H18 V34 H26 V8 H34 V34 H42 V8 H50 V34 H58 V8 H66 V34 H74 V8 H82 V34 H90 V8 H98 V34 H106 V8 H114 V34 H122 V8 H130 V34 H138 V8 H146 V34 H154 V8 H162 V34 H170 V8 H178 V34 H186 V8 H194 V34 H202 V8 H210 V34 H218 V8 H226 V34 H234 V8 H242 V34 H250 V8 H258 V34 H266 V8 H274 V34 H282 V8 H290 V34 H298 V8 H306 V34 H314 V8 H322 V34 H330 V8 H338 V34 H346 V8 H354 V34 H362 V8 H370 V34 H378 V8 H386 V34 H394 V8 H402 V34 H410 V8 H418 V34 H426 V8 H434 V34 H442 V8 H450 V34 H458 V8 H466 V34 H474 V8 H482 V34 H490 V8 H498 V34 H506 V8 H514 V34 H522 V8 H530 V34 H538 V8 H546 V34 H554 V8 H562 V34 H570 V8 H578 V34 H586 V8 H594 V34 H600 V8"/>
+                    <path class="capture-trace-accent" d="M210 8 V34 H218 V8 H226 V34 H234 V8 H242 V34 H250 V8 H258 V34 H266 V8 H274 V34 H282 V8 H290 V34 H298 V8 H306 V34 H314 V8 H322 V34 H330 V8"/>
+                  </svg>
+                  <div class="capture-nodes">
+                    <div class="capture-node">
+                      <strong>Spoof case</strong>
+                      <span>Raspberry Pi · pyserial</span>
+                    </div>
+                    <div class="capture-link" aria-hidden="true">
+                      <span class="capture-link-label">poll ← → reply</span>
+                      <span class="capture-link-line"></span>
+                    </div>
+                    <div class="capture-node">
+                      <strong>CMF Buds</strong>
+                      <span>original case dead</span>
+                    </div>
+                  </div>
+                  <div class="capture-frame">
+                    <div class="capture-frame-head"><span>Case → Bud</span><span>status poll · ~171 ms</span></div>
+                    <p class="capture-hex"><span class="hex-accent">05 0A</span> <span class="hex-accent">0B</span> 00 07 05 <span class="hex-accent">11</span> 30 31 34 59</p>
+                    <p class="capture-annot">SRC DST · CSUM · GRP CMD LEN · lid flags · case ID</p>
+                  </div>
+                  <div class="capture-frame">
+                    <div class="capture-frame-head"><span>Bud → Case</span><span>reply · ~9.8 ms</span></div>
+                    <p class="capture-hex">0A 05 BE 00 07 04 <span class="hex-accent">56 59</span> <span class="hex-accent">03</span> 01</p>
+                    <p class="capture-annot">battery 86% / 89% · state 0x03 → 0x01 · dock flag</p>
+                  </div>
+                  <p class="capture-foot">CSUM = sum(bytes[3:]) &amp; 0xFF. Spoof case reads battery and charging state and sets connect or disconnect mode.</p>
+                </div>
+                <figcaption>Recovered from a 40 kHz sigrok capture on a shared half-duplex UART. The spoof case emulates the case poll and decodes the reply.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="project project--feature project--pll" aria-labelledby="pll-title">
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">04</span>
+                <span class="project-tags">RP2040 · PWM · PLL · Resonance</span>
+              </div>
+              <h3 id="pll-title">Resonant inverter and PLL driver</h3>
+              <p class="project-desc">
+                The inverter PWM driver exists to switch a bridge into a resonant tank and coil. A fixed drive frequency cannot keep the tank on resonance as arcs, load, and temperature pull it away, so I closed a software PLL around the timing loop. The loop compares feedback from the resonant side with the switching reference, filters the phase error, and steers PWM timing so the bridge stays locked to the coil's resonance while 120 ns dead-time protects the bridge legs.
+              </p>
+              <dl class="specs">
+                <div class="spec">
+                  <dt>PWM stage</dt>
+                  <dd>RP2040 hardware PWM, complementary channels through a gate drive transformer, 120 ns dead-time, 70 kHz to 1 MHz, phase-correct mode</dd>
+                </div>
+                <div class="spec">
+                  <dt>PLL loop</dt>
+                  <dd>Tank feedback compared with the switching reference; filtered phase error adjusts PWM timing into resonance lock</dd>
+                </div>
+                <div class="spec">
+                  <dt>Resonance</dt>
+                  <dd>Switching tracks the tank's natural frequency as arcs and loading shift it; dead-time blocks cross-conduction in the bridge</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="project-media">
+              <figure class="demo-figure">
+                <div class="media-frame media-frame--3x4 media-frame--video">
+                  <video id="inverter-demo" data-demo-video muted loop playsinline preload="metadata" poster="assets/inverter-demo-poster.webp" aria-label="Bench clip of a resonant coil and inverter driver running, with a discharge at the left and the coil glowing purple and pink.">
+                    <source src="assets/inverter-demo.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-toggle" type="button" data-video-toggle aria-controls="inverter-demo" aria-pressed="false">
+                    <svg class="icon-play" width="11" height="12" viewBox="0 0 11 12" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.6V10.4L9.5 6L1.5 1.6Z" fill="currentColor"/>
+                    </svg>
+                    <svg class="icon-pause" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+                      <rect x="1" y="1.5" width="3" height="9" fill="currentColor"/>
+                      <rect x="6" y="1.5" width="3" height="9" fill="currentColor"/>
+                    </svg>
+                    <span data-video-label>Play demo</span>
+                    <span class="sr-only"> of the resonant inverter driver</span>
+                  </button>
+                </div>
+                <figcaption>11 second bench clip. Resonant inverter running with the PLL locked to the coil.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="project project--half" aria-labelledby="driver-title">
+            <figure class="project-media">
+              <div class="media-frame media-frame--4x3">
+                <img src="assets/img/motor-driver.webp" width="1200" height="887" alt="Orange perfboard motor driver with three DIP driver ICs, green screw terminals, red wiring, and red and green status LEDs." loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">05</span>
+                <span class="project-tags">Perfboard · Motor control · Power</span>
+              </div>
+              <h3 id="driver-title">Motor driver board</h3>
+              <p class="project-desc">
+                Perfboard motor driver prototype with multi-channel driver ICs, screw terminals for motor and supply wiring, and status LEDs for quick bench checks.
+              </p>
+            </div>
+          </article>
+
+          <article class="project project--half" aria-labelledby="pedal-title">
+            <figure class="project-media">
+              <div class="media-frame media-frame--4x3">
+                <img src="assets/img/guitar-compressor.webp" width="1100" height="980" alt="Green through-hole guitar compressor PCB held in hand, showing electrolytic capacitors, resistors, diodes, and pin headers." loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">06</span>
+                <span class="project-tags">Analog audio · PCB · Through-hole</span>
+              </div>
+              <h3 id="pedal-title">Guitar compressor pedal</h3>
+              <p class="project-desc">
+                Through-hole analog audio board for a guitar compressor. Compact signal path with power filtering and pin headers for off-board jacks and controls.
+              </p>
+            </div>
+          </article>
+
+          <article class="project project--half" aria-labelledby="aero-title">
+            <figure class="project-media">
+              <div class="media-frame media-frame--4x3 media-frame--diagram">
+                <svg class="diagram" viewBox="0 0 640 480" role="img" aria-labelledby="aero-diagram-title aero-diagram-desc">
+                  <title id="aero-diagram-title">Aerodactylus block diagram</title>
+                  <desc id="aero-diagram-desc">A QMK keyboard controller talks over I2C at address 0x20 to an ATmega328p, which reads eight matrix inputs and drives eight outputs in place of an MCP23017 expander.</desc>
+                  <g aria-hidden="true">
+                    <line class="diagram-grid" x1="320" y1="26" x2="320" y2="326"/>
+                    <line class="diagram-grid" x1="24" y1="242" x2="616" y2="242"/>
+
+                    <rect class="diagram-box" x="28" y="174" width="140" height="108" rx="3"/>
+                    <text class="diagram-title" x="44" y="216">QMK host</text>
+                    <text class="diagram-label" x="44" y="242">controller</text>
+
+                    <rect class="diagram-box diagram-box--accent" x="204" y="148" width="200" height="154" rx="3"/>
+                    <text class="diagram-title" x="222" y="190">ATmega328p</text>
+                    <text class="diagram-label" x="222" y="216">I2C 0x20</text>
+                    <text class="diagram-label diagram-label--accent" x="222" y="244">MCP23017</text>
+                    <text class="diagram-label diagram-label--accent" x="222" y="266">emulation</text>
+
+                    <rect class="diagram-box" x="456" y="170" width="156" height="124" rx="3"/>
+                    <text class="diagram-title" x="472" y="208">Key matrix</text>
+                    <text class="diagram-label" x="472" y="234">Pterodactyl</text>
+                    <text class="diagram-label" x="472" y="256">8 in / 8 out</text>
+
+                    <line class="diagram-wire" x1="174" y1="204" x2="198" y2="204"/>
+                    <line class="diagram-wire" x1="174" y1="228" x2="198" y2="228"/>
+                    <path class="diagram-wire" d="M178 204 L185 201 V207 Z" fill="currentColor"/>
+                    <path class="diagram-wire" d="M194 228 L187 225 V231 Z" fill="currentColor"/>
+                    <text class="diagram-label" x="128" y="134">SDA · SCL</text>
+
+                    <path class="diagram-wire diagram-wire--accent" d="M450 198 H420"/>
+                    <path class="diagram-wire diagram-wire--accent" d="M418 198 L425 195 V201 Z" fill="currentColor"/>
+                    <text class="diagram-label" x="414" y="154">8 inputs</text>
+
+                    <path class="diagram-wire diagram-wire--accent" d="M410 230 H444"/>
+                    <path class="diagram-wire diagram-wire--accent" d="M452 230 L445 227 V233 Z" fill="currentColor"/>
+                    <text class="diagram-label" x="410" y="318">8 outputs</text>
+
+                    <text class="diagram-foot" x="28" y="382">ATmega328p firmware replaces the MCP23017 controller IC.</text>
+                    <text class="diagram-foot" x="28" y="408">Prebuilt QMK hex included in the repository.</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">07</span>
+                <span class="project-tags">AVR · I2C · QMK</span>
+              </div>
+              <h3 id="aero-title">Aerodactylus</h3>
+              <p class="project-desc">
+                ATmega328p firmware that emulates an MCP23017 I/O expander over I2C for a handwired Pterodactyl keyboard, replacing the original controller IC. Ships with a compiled QMK hex.
+              </p>
+              <a class="project-link" href="https://github.com/manthanabc/Aerodactylus" target="_blank" rel="noopener noreferrer">
+                View repository
+                <svg class="icon-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project project--half" aria-labelledby="ledp-title">
+            <figure class="project-media">
+              <div class="media-frame media-frame--4x3 media-frame--diagram">
+                <svg class="diagram" viewBox="0 0 640 480" role="img" aria-labelledby="ledp-diagram-title ledp-diagram-desc">
+                  <title id="ledp-diagram-title">LedP optical debug link diagram</title>
+                  <desc id="ledp-diagram-desc">A microcontroller blinks its onboard LED with Hamming encoded data. A camera captures the LED pulses and an OpenCV decoder recovers the bytes.</desc>
+                  <g aria-hidden="true">
+                    <line class="diagram-grid" x1="28" y1="300" x2="612" y2="300"/>
+
+                    <rect class="diagram-box" x="28" y="62" width="170" height="114" rx="3"/>
+                    <text class="diagram-title" x="44" y="104">MCU + LED</text>
+                    <text class="diagram-label" x="44" y="130">onboard LED</text>
+                    <text class="diagram-label diagram-label--accent" x="44" y="154">Hamming(12,8)</text>
+
+                    <circle class="diagram-lens" cx="318" cy="118" r="44"/>
+                    <circle class="diagram-lens" cx="318" cy="118" r="18"/>
+                    <text class="diagram-label" x="294" y="46">camera</text>
+
+                    <rect class="diagram-box diagram-box--accent" x="452" y="62" width="160" height="114" rx="3"/>
+                    <text class="diagram-title" x="468" y="104">OpenCV</text>
+                    <text class="diagram-label" x="468" y="130">decoder</text>
+                    <text class="diagram-label diagram-label--accent" x="468" y="154">frames to bits</text>
+
+                    <line class="diagram-wire diagram-wire--accent" x1="200" y1="106" x2="270" y2="100" stroke-dasharray="4 4"/>
+                    <line class="diagram-wire diagram-wire--accent" x1="200" y1="118" x2="274" y2="118" stroke-dasharray="4 4"/>
+                    <line class="diagram-wire diagram-wire--accent" x1="200" y1="130" x2="270" y2="136" stroke-dasharray="4 4"/>
+                    <text class="diagram-label" x="222" y="92">light</text>
+
+                    <line class="diagram-wire" x1="364" y1="118" x2="440" y2="118"/>
+                    <path class="diagram-wire" d="M450 118 L443 115 V121 Z" fill="currentColor"/>
+                    <text class="diagram-label" x="386" y="100">frames</text>
+
+                    <path class="diagram-pulse" d="M32 392 H84 V360 H140 V392 H196 V360 H252 V392 H308 V360 H364 V392 H420 V360 H476 V392 H532 V360 H588 V392 H608"/>
+                    <text class="diagram-label" x="32" y="340">LED on/off pulses</text>
+                    <text class="diagram-label" x="586" y="426">time</text>
+
+                    <text class="diagram-foot" x="32" y="450">Arduino library encodes bytes as LED pulses.</text>
+                    <text class="diagram-foot" x="32" y="474">Python and OpenCV decode the stream from video.</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="project-index">08</span>
+                <span class="project-tags">Arduino library · Hamming(12,8) · OpenCV</span>
+              </div>
+              <h3 id="ledp-title">LedP</h3>
+              <p class="project-desc">
+                Arduino library and Python/OpenCV decoder that turns a microcontroller's onboard LED into a low-speed debug link. Data is Hamming(12,8)-encoded into LED pulses and recovered from camera footage.
+              </p>
+              <a class="project-link" href="https://github.com/manthanabc/LedP" target="_blank" rel="noopener noreferrer">
+                View repository
+                <svg class="icon-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="bench" aria-labelledby="bench-title">
+          <div class="bench-head">
+            <h3 id="bench-title">Also on the bench</h3>
+            <p>Smaller builds and prototypes from the same toolkit.</p>
+          </div>
+          <ul class="bench-list">
+            <li class="bench-item">
+              <div class="bench-row">
+                <span class="bench-title">ESP8266 temperature logger</span>
+                <span class="bench-tag">ESP8266 · ThingSpeak</span>
+              </div>
+              <p class="bench-desc">Analog temperature sensor sampled on the ESP8266 and pushed to ThingSpeak over WiFi for remote logging.</p>
+            </li>
+            <li class="bench-item">
+              <div class="bench-row">
+                <span class="bench-title">ESP8266 WiFi RC car</span>
+                <span class="bench-tag">ESP8266 · L293D</span>
+              </div>
+              <p class="bench-desc">Browser-controlled motor driver with AP and STA modes, forward, left, right, and stop commands, plus RSSI-based speed limiting.</p>
+            </li>
+            <li class="bench-item">
+              <div class="bench-row">
+                <span class="bench-title">ESP8266 access-control lock</span>
+                <span class="bench-tag">ESP8266 · Keypad</span>
+              </div>
+              <p class="bench-desc">Keypad entry with I2C LCD feedback and a servo latch for bench access control experiments.</p>
+            </li>
+            <li class="bench-item">
+              <div class="bench-row">
+                <span class="bench-title">ESP32 GPS tracker</span>
+                <span class="bench-tag">ESP32 · TinyGPS++</span>
+              </div>
+              <p class="bench-desc">Serial GPS parsing with position, date, and time readouts, plus wiring diagnostics when no satellite stream arrives.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="page services-layout">
+        <div class="services-intro">
+          <h2 class="section-title" id="services-title">How I can help</h2>
+          <p class="section-intro">
+            Embedded work rarely stops at the firmware boundary. I can take on one stuck subsystem or the full path from schematic to a working prototype and its host tools.
+          </p>
+        </div>
+        <ol class="service-list">
+          <li class="service">
+            <span class="service-num">01</span>
+            <div class="service-body">
+              <h3 class="service-title">Embedded firmware</h3>
+              <p class="service-desc">ESP32, AVR, and RP2040 firmware in C and C++. BLE HID, USB, I2C, SPI, UART, PWM, sensors, and motor control.</p>
+              <p class="service-tags">C / C++ · ESP-IDF · Arduino</p>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-num">02</span>
+            <div class="service-body">
+              <h3 class="service-title">Hardware bring-up</h3>
+              <p class="service-desc">Schematic capture to perfboard and PCB prototypes. Component selection, power and signal wiring, bench bring-up, hardware debug, and reverse engineering existing boards.</p>
+              <p class="service-tags">Prototyping · PCB · Reverse engineering</p>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-num">03</span>
+            <div class="service-body">
+              <h3 class="service-title">Input devices and QMK</h3>
+              <p class="service-desc">Custom keyboard firmware, matrix scanners, split boards, OLED displays, lighting, and keymap or layer changes.</p>
+              <p class="service-tags">QMK · Split boards · HID</p>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-num">04</span>
+            <div class="service-body">
+              <h3 class="service-title">Analog and audio circuits</h3>
+              <p class="service-desc">Audio effect boards, driver stages, filtering, and through-hole builds with practical noise and power considerations.</p>
+              <p class="service-tags">Audio · Mixed-signal · Through-hole</p>
+            </div>
+          </li>
+          <li class="service">
+            <span class="service-num">05</span>
+            <div class="service-body">
+              <h3 class="service-title">Host tools and utilities</h3>
+              <p class="service-desc">Calibration UIs, Python and OpenCV test tools, REST endpoints, serial or BLE utilities, logic capture and protocol decode, and clear build documentation.</p>
+              <p class="service-tags">Python · OpenCV · sigrok</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="page">
+        <h2 class="contact-title" id="contact-title">Have a board that needs firmware?<br>Or firmware that needs a board?</h2>
+        <p class="contact-copy">
+          I'm open to freelance projects: firmware, hardware bring-up, QMK work, or a prototype that needs to get out of the notebook. Tell me what you're building and where it is stuck.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn--large" href="mailto:manthanmji@gmail.com?subject=Freelance%20project">
+            Start a conversation
+            <svg class="icon-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="link-arrow" href="https://github.com/manthanabc" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg class="icon-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="contact-direct">Or email directly: <a href="mailto:manthanmji@gmail.com">manthanmji@gmail.com</a></p>
+        <p class="contact-status" data-copy-status role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page footer-inner">
+      <span>© 2026 Manthan Patil</span>
+      <span>Pune, India</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
